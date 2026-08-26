@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diario de Viajes Encantado | Propuesta Audiovisual</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fairyPink: '#f472b6',
+                        fairyLavender: '#c084fc',
+                        fairyGold: '#fbbf24',
+                        fairyMint: '#6ee7b7',
+                        parchment: '#fdfbf7',
+                        parchmentDark: '#f3efe6',
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'Cambria', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css252?family=Cinzel:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fdfbf7;
+            color: #4b382a;
+        }
+
+        h1, h2, h3, .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .parchment-border {
+            border: 4px solid #d4af37;
+            box-shadow: 0 10px 30px -5px rgba(212, 175, 55, 0.2), inset 0 0 40px rgba(244, 114, 182, 0.05);
+            background: linear-gradient(135deg, #fdfbf7 0%, #f7f1e3 100%);
+        }
+
+        .gold-glow {
+            text-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+        }
+
+        .fairy-sparkle {
+            animation: floatSparkle 3s ease-in-out infinite;
+        }
+
+        @keyframes floatSparkle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(-8px) rotate(5deg); opacity: 1; }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f1e3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col selection:bg-fairyPink selection:text-white">
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-gradient-to-r from-pink-100 via-purple-100 to-amber-50 border-b-2 border-amber-200/60 sticky top-0 z-50 backdrop-blur-md bg-opacity-90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <span class="text-3xl">📖✨</span>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-wide text-amber-900 font-cinzel">Diario de Viajes Encantado</h1>
+                    <p class="text-xs text-pink-600 font-medium tracking-wider uppercase">Propuesta de Dirección de Arte Audiovisual</p>
+                </div>
+            </div>
+            
+            <!-- Quick Navigation Tabs -->
+            <nav class="flex flex-wrap justify-center gap-2 text-sm">
+                <button onclick="switchTab('vision')" id="btn-vision" class="px-3 py-1.5 rounded-full font-medium transition-all bg-amber-500 text-white shadow-sm">1. Visión</button>
+                <button onclick="switchTab('paleta')" id="btn-paleta" class="px-3 py-1.5 rounded-full font-medium transition-all bg-white/80 hover:bg-amber-100 text-amber-900 border border-amber-200">2. Paleta</button>
+                <button onclick="switchTab('escenografia')" id="btn-escenografia" class="px-3 py-1.5 rounded-full font-medium transition-all bg-white/80 hover:bg-amber-100 text-amber-900 border border-amber-200">3. Arte</button>
+                <button onclick="switchTab('narracion')" id="btn-narracion" class="px-3 py-1.5 rounded-full font-medium transition-all bg-white/80 hover:bg-amber-100 text-amber-900 border border-amber-200">4. Audio</button>
+                <button onclick="switchTab('estructura')" id="btn-estructura" class="px-3 py-1.5 rounded-full font-medium transition-all bg-white/80 hover:bg-amber-100 text-amber-900 border border-amber-200">6. Estructura</button>
+                <button onclick="switchTab('produccion')" id="btn-produccion" class="px-3 py-1.5 rounded-full font-medium transition-all bg-white/80 hover:bg-amber-100 text-amber-900 border border-amber-200">8. Pasos</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container simulating an Open Storybook -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 sm:p-8 my-6">
+        <div class="parchment-border rounded-2xl p-6 sm:p-12 relative overflow-hidden">
+            
+            <!-- Decorative corner flourishes -->
+            <div class="absolute top-3 left-3 text-2xl opacity-40">✨</div>
+            <div class="absolute top-3 right-3 text-2xl opacity-40">🌸</div>
+            <div class="absolute bottom-3 left-3 text-2xl opacity-40">🦋</div>
+            <div class="absolute bottom-3 right-3 text-2xl opacity-40">✨</div>
+
+            <!-- TAB 1: VISIÓN ESTÉTICA -->
+            <section id="tab-vision" class="tab-content space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="inline-block px-4 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold uppercase tracking-widest border border-pink-200">Capítulo I</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-amber-900 font-cinzel gold-glow">Visión Estética del Proyecto</h2>
+                    <p class="text-amber-800/80 text-sm sm:text-base">Donde la elegancia Y2K se funde con la magia etérea de Pixie Hollow.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 items-center mt-8">
+                    <div class="space-y-4 bg-white/60 p-6 rounded-xl border border-amber-200/60 shadow-sm">
+                        <h3 class="text-xl font-bold text-amber-900 flex items-center gap-2">
+                            <span>🪄</span> El Concepto Central
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed text-sm sm:text-base">
+                            Transformar tus videos de viaje en las páginas vivas de un gran libro de cuentos o en el diario secreto de una exploradora elegante. Cada toma no solo mostrará un lugar, sino un <strong class="text-pink-600">"descubrimiento mágico"</strong>.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center gap-2"><span>💖</span> Brillos sutiles y acabados en oro rosa</li>
+                            <li class="flex items-center gap-2"><span>🍃</span> Atmósfera natural, etérea y luminosa de hadas</li>
+                            <li class="flex items-center gap-2"><span>📖</span> Estética de libro antiguo que cobra vida</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-pink-50 to-purple-50 p-6 rounded-xl border border-pink-200 text-center space-y-4 shadow-inner">
+                        <div class="text-5xl fairy-sparkle">🧚‍♀️</div>
+                        <h4 class="font-bold text-purple-900 font-cinzel">Simulador de Magia Visual</h4>
+                        <p class="text-xs text-gray-600">Haz clic para generar inspiración de color en tiempo real:</p>
+                        <button onclick="triggerSparkle()" class="px-6 py-2.5 bg-gradient-to-r from-pink-400 to-purple-400 text-white font-medium rounded-full shadow-md hover:opacity-95 transition transform hover:scale-105">
+                            ✨ Invocar Polvillo de Hada
+                        </button>
+                        <div id="sparkle-output" class="text-xs font-semibold text-pink-600 min-h-[20px]"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: PALETA CROMÁTICA -->
+            <section id="tab-paleta" class="tab-content hidden space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="inline-block px-4 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-widest border border-purple-200">Capítulo II</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-amber-900 font-cinzel">Paleta Cromática y Texturas</h2>
+                    <p class="text-amber-800/80 text-sm sm:text-base">Los tonos y sensaciones táctiles que darán vida a tu diario.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-6 mt-6">
+                    <!-- Tonos Principales -->
+                    <div class="bg-white/70 p-5 rounded-xl border border-amber-200 shadow-sm space-y-3">
+                        <h3 class="font-bold text-amber-900 font-cinzel border-b pb-2 flex items-center gap-2"><span>🎨</span> Tonos Principales</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-pink-400 shadow"></span> Rosa fucsia pastel</div>
+                            <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-purple-300 shadow"></span> Lavanda estelar</div>
+                            <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-amber-300 shadow"></span> Oro suave</div>
+                            <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-300 shadow"></span> Verde hoja de menta</div>
+                        </div>
+                    </div>
+
+                    <!-- Tonos de Apoyo -->
+                    <div class="bg-white/70 p-5 rounded-xl border border-amber-200 shadow-sm space-y-3">
+                        <h3 class="font-bold text-amber-900 font-cinzel border-b pb-2 flex items-center gap-2"><span>🌟</span> Tonos de Apoyo</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-slate-100 border shadow"></span> Blanco perla</div>
+                            <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-sky-200 shadow"></span> Azul cielo crepuscular</div>
+                            <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-yellow-400 shadow"></span> Destellos dorados</div>
+                        </div>
+                    </div>
+
+                    <!-- Texturas -->
+                    <div class="bg-white/70 p-5 rounded-xl border border-amber-200 shadow-sm space-y-3">
+                        <h3 class="font-bold text-amber-900 font-cinzel border-b pb-2 flex items-center gap-2"><span>📜</span> Texturas Mágicas</h3>
+                        <p class="text-xs text-gray-700 leading-relaxed">
+                            Papel pergamino con bordes dorados envejecidos, destellos de polvillo de hada en suspensión, superficies pulidas y cristales reflectantes que atrapan la luz del sol.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: ESCENOGRAFÍA Y ARTE -->
+            <section id="tab-escenografia" class="tab-content hidden space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-widest border border-amber-200">Capítulo III & VII</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-amber-900 font-cinzel">Dirección de Arte y Utilería</h2>
+                    <p class="text-amber-800/80 text-sm sm:text-base">Cómo enmarcar tus videos horizontales y qué elementos visuales usar.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-white/70 p-6 rounded-xl border border-amber-200 shadow-sm space-y-4">
+                        <h3 class="text-lg font-bold text-amber-900 font-cinzel flex items-center gap-2"><span>🖼️</span> Enmarcado "Libro de Cuentos Abierto"</h3>
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex items-start gap-2">
+                                <span class="text-pink-500 font-bold">•</span>
+                                Clips dentro de marcos ornamentados con filigranas doradas, simulando una página ilustrada que cobra vida.
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-pink-500 font-bold">•</span>
+                                Transiciones fluidas donde hojas de árboles brillantes o mariposas translúcidas cruzan la pantalla.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white/70 p-6 rounded-xl border border-amber-200 shadow-sm space-y-4">
+                        <h3 class="text-lg font-bold text-amber-900 font-cinzel flex items-center gap-2"><span>🗺️</span> Utilería y Detalles Clave</h3>
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-500 font-bold">•</span>
+                                Mapa antiguo desplegable con marcas de tinta brillante como transición visual entre ciudades.
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-500 font-bold">•</span>
+                                Pequeños elementos flotantes (mariposas brillantes, flores de anémona) que acompañan sutilmente tus videos.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: NARRACIÓN Y AUDIO -->
+            <section id="tab-narracion" class="tab-content hidden space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-widest border border-emerald-200">Capítulo IV & V</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-amber-900 font-cinzel">Voz en Off, Audio e Iluminación</h2>
+                    <p class="text-amber-800/80 text-sm sm:text-base">La atmósfera sonora y lumínica que envuelve cada recuerdo.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-white/70 p-6 rounded-xl border border-amber-200 shadow-sm space-y-4">
+                        <h3 class="text-lg font-bold text-amber-900 font-cinzel flex items-center gap-2"><span>🎙️</span> Voz en Off y Efectos</h3>
+                        <p class="text-sm text-gray-700">
+                            <strong>Tono:</strong> Dulce, cercano, inspirado en la lectura de un diario de recuerdos. Se siente como si nos contaras un secreto maravilloso junto a una taza de té brillante.
+                        </p>
+                        <p class="text-sm text-gray-700">
+                            <strong>Audio:</strong> Campanillas (<em class="text-pink-600">chimes</em>) en cambios de escena y música instrumental de ensueño con arpas y cuerdas ligeras.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/70 p-6 rounded-xl border border-amber-200 shadow-sm space-y-4">
+                        <h3 class="text-lg font-bold text-amber-900 font-cinzel flex items-center gap-2"><span>✨</span> Corrección de Color (Colorimetría)</h3>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li>🌿 Elevar saturación de verdes y celestes para fantasía natural.</li>
+                            <li>☀️ Glow cálido en altas luces (hora dorada constante).</li>
+                            <li>🌑 Viñetas suaves y luminosas en las esquinas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: ESTRUCTURA NARRATIVA -->
+            <section id="tab-estructura" class="tab-content hidden space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="inline-block px-4 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold uppercase tracking-widest border border-blue-200">Capítulo VI</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-amber-900 font-cinzel">Estructura Narrativa del Video</h2>
+                    <p class="text-amber-800/80 text-sm sm:text-base">El flujo ideal para contar tu historia de viaje en tres actos.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-6 mt-6">
+                    <div class="bg-white/70 p-5 rounded-xl border border-amber-200 shadow-sm space-y-3 text-center">
+                        <div class="w-10 h-10 rounded-full bg-pink-100 text-pink-700 font-bold flex items-center justify-center mx-auto">1</div>
+                        <h3 class="font-bold text-amber-900 font-cinzel">El Despertar del Diario</h3>
+                        <p class="text-xs text-gray-600">Una toma introductoria con un libro antiguo abriéndose y destellos de luz mágica que revelan el primer destino.</p>
+                    </div>
+
+                    <div class="bg-white/70 p-5 rounded-xl border border-amber-200 shadow-sm space-y-3 text-center">
+                        <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold flex items-center justify-center mx-auto">2</div>
+                        <h3 class="font-bold text-amber-900 font-cinzel">Las Páginas del Mundo</h3>
+                        <p class="text-xs text-gray-600">Bloques temáticos por lugar visitado, unidos por tu voz en off que narra lecciones de viaje y asombro.</p>
+                    </div>
+
+                    <div class="bg-white/70 p-5 rounded-xl border border-amber-200 shadow-sm space-y-3 text-center">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center mx-auto">3</div>
+                        <h3 class="font-bold text-amber-900 font-cinzel">El Regreso a Casa</h3>
+                        <p class="text-xs text-gray-600">Un cierre emotivo donde el libro se cierra suavemente, dejando una estela de polvo de estrellas en la pantalla.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 8: PRÓXIMOS PASOS -->
+            <section id="tab-produccion" class="tab-content hidden space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="inline-block px-4 py-1 rounded-full bg-amber-200 text-amber-900 text-xs font-bold uppercase tracking-widest border border-amber-300">Capítulo VIII</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-amber-900 font-cinzel">Próximos Pasos de Producción</h2>
+                    <p class="text-amber-800/80 text-sm sm:text-base">Tu lista de tareas para materializar este diario encantado.</p>
+                </div>
+
+                <div class="max-w-xl mx-auto space-y-4 mt-6">
+                    <div class="flex items-start gap-4 bg-white/70 p-4 rounded-xl border border-amber-200 shadow-sm">
+                        <span class="w-8 h-8 rounded-full bg-pink-500 text-white font-bold flex items-center justify-center flex-shrink-0">1</span>
+                        <div>
+                            <h4 class="font-bold text-amber-900 text-sm sm:text-base">Selección de Clips</h4>
+                            <p class="text-xs sm:text-sm text-gray-600">Elige de 5 a 8 de tus mejores videos horizontales que transmitan emociones fuertes (atardeceres, caminos, naturaleza).</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 bg-white/70 p-4 rounded-xl border border-amber-200 shadow-sm">
+                        <span class="w-8 h-8 rounded-full bg-purple-500 text-white font-bold flex items-center justify-center flex-shrink-0">2</span>
+                        <div>
+                            <h4 class="font-bold text-amber-900 text-sm sm:text-base">Redacción del Guion</h4>
+                            <p class="text-xs sm:text-sm text-gray-600">Escribe un borrador de lo que te gustaría contar en la voz en off (reflexiones breves o anécdotas de esos viajes).</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 bg-white/70 p-4 rounded-xl border border-amber-200 shadow-sm">
+                        <span class="w-8 h-8 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center flex-shrink-0">3</span>
+                        <div>
+                            <h4 class="font-bold text-amber-900 text-sm sm:text-base">Edición Base</h4>
+                            <p class="text-xs sm:text-sm text-gray-600">Organiza los clips en tu programa de edición favorito siguiendo la estructura de cuento descrita.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 text-xs text-amber-900/60 font-medium">
+        Diario de Viajes Encantado • Creado con magia e inspiración cinematográfica 🌟
+    </footer>
+
+    <!-- Interactive JS Script -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.add('hidden'));
+
+            // Remove active style from all buttons
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => {
+                btn.className = "px-3 py-1.5 rounded-full font-medium transition-all bg-white/80 hover:bg-amber-100 text-amber-900 border border-amber-200";
+            });
+
+            // Show selected tab
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Highlight active button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = "px-3 py-1.5 rounded-full font-medium transition-all bg-amber-500 text-white shadow-sm";
+        }
+
+        function triggerSparkle() {
+            const outputs = [
+                "✨ ¡Se ha añadido un brillo dorado rosa a tu atmósfera!",
+                "🧚‍♀️ Pixie Hollow ilumina tus atardeceres con tono cálido.",
+                "🌸 Mariposas translúcidas revolotean en tus recuerdos de viaje.",
+                "📜 El pergamino antiguo cobra vida con tintas de oro suave."
+            ];
+            const randomMsg = outputs[Math.floor(Math.random() * outputs.length)];
+            document.getElementById('sparkle-output').innerText = randomMsg;
+        }
+    </script>
+</body>
+</html>
